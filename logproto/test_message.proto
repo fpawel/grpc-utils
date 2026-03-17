@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package testproto;
+
+option go_package = "pkg/logproto";
+
+message TestMessage {
+  string name = 1;
+  bytes data = 2;
+}
+
+message Inner {
+  string value = 1;
+}
+
+message Outer {
+  string name = 1;
+  Inner nested = 2;
+  repeated Inner  nested_list = 3 ;
+}
