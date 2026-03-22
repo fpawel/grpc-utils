@@ -2,10 +2,14 @@ package log
 
 import (
 	"context"
+	"log/slog"
 	"time"
 
 	"google.golang.org/grpc"
 )
+
+// Log глобальный логгер пакета. По умолчанию grpc logging отключено
+var Log = slog.New(slog.DiscardHandler)
 
 // wrappedStream оборачивает grpc.ClientStream, переопределяя методы SendMsg и RecvMsg,
 // чтобы логировать отправку и получение сообщений в клиентских gRPC потоках.

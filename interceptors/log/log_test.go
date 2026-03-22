@@ -157,9 +157,9 @@ func TestStreamClientInterceptor_SendRecvWithErrors(t *testing.T) {
 
 // logDefaultSwap временно подменяет глобальный логгер и возвращает функцию для отката
 func logDefaultSwap(newLogger *slog.Logger) func() {
-	prev := slog.Default()
-	slog.SetDefault(newLogger)
+	prev := Log
+	Log = newLogger
 	return func() {
-		slog.SetDefault(prev)
+		Log = prev
 	}
 }

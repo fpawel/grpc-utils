@@ -34,7 +34,7 @@ func isMethodWithSecrets(method string) bool {
 // - method: имя метода (укороченное)
 // - trace_id: идентификатор трассировки из контекста
 func newLoggerWithTraceIDAndMethod(ctx context.Context, method string) *slog.Logger {
-	return slog.Default().With("method", shortenMethodName(method), traceid.ClientRequestID, traceid.FromOutgoingContext(ctx))
+	return Log.With("method", shortenMethodName(method), traceid.ClientRequestID, traceid.FromOutgoingContext(ctx))
 }
 
 // logRequest записывает информацию о gRPC-запросе в лог.
